@@ -356,11 +356,17 @@ with tab_train:
             )
 
             st.subheader("Classification report (best model)")
+
+            class_labels = list(range(len(results["target_encoder"].classes_)))
+            class_names = list(results["target_encoder"].classes_)
+
             report = classification_report(
                 results["y_test"],
                 results["best_preds"],
-                target_names=list(results["target_encoder"].classes_),
+                labels=class_labels,
+                target_names=class_names,
                 output_dict=True,
+                zero_division=0,
             )
             st.dataframe(pd.DataFrame(report).T, use_container_width=True)
 
@@ -369,7 +375,8 @@ with tab_train:
             ConfusionMatrixDisplay.from_predictions(
                 results["y_test"],
                 results["best_preds"],
-                display_labels=list(results["target_encoder"].classes_),
+                labels=class_labels,
+                display_labels=class_names,
                 ax=ax,
                 colorbar=False,
             )
